@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bawal Tech Office</title>
 <meta name="description" content="Daily office task manager for Bawal Tech Media — tasks, content planner, focus timer and notes.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FFD60A">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bawal Office">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
@@ -914,6 +923,10 @@ applyTheme(); drawClock(); save();
 let startView = "dashboard";
 try { startView = sessionStorage.getItem("bawal-view") || "dashboard"; } catch(e){}
 go(TITLES[startView] ? startView : "dashboard");
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
 })();
 </script>
 </body>

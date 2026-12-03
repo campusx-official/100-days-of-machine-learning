@@ -12,3 +12,15 @@ Open `index.html` in any browser. You don't need to install or build anything.
 - Light and dark themes, and a mobile-friendly layout.
 
 All data is saved in your browser's localStorage, on your device only.
+
+## Install as an app (with the Bawal Tech icon)
+The app includes a web app manifest, icons and an offline service worker, so you can install it like a normal app.
+
+1. Host it on GitHub Pages: open the repo's **Settings → Pages**, set **Source** to *Deploy from a branch*, pick the branch, choose folder `/ (root)`, and click **Save**.
+2. Open `https://manish70945656555.github.io/100-days-of-machine-learning/bawal-tech-office/`.
+3. Install it:
+   - **Windows/Mac (Chrome or Edge):** click the install icon in the address bar, or go to menu → *Cast, save and share* → *Install page as app*. Right-click the taskbar icon and choose *Pin to taskbar*.
+   - **Android (Chrome):** menu → *Add to Home screen* → *Install*.
+   - **iPhone (Safari):** Share → *Add to Home Screen*.
+
+To change the icon, replace the PNG files in `icons/` and reinstall the app.
