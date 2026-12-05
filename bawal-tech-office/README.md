@@ -24,3 +24,11 @@ The app includes a web app manifest, icons and an offline service worker, so you
    - **iPhone (Safari):** Share → *Add to Home Screen*.
 
 To change the icon, replace the PNG files in `icons/` and reinstall the app.
+
+## AI Trends (YouTube)
+The **AI Trends** page shows which AI topics got the most YouTube views in the last 7 days. It also lists the most-viewed AI videos and "rising keywords" that appear in many video titles. Click **Plan** next to a topic to add it to the Content Planner.
+
+- It updates **automatically once a day**, the first time you open the app that day. It also re-checks when you come back to an app that was left open overnight. You can update it any time with **Refresh**.
+- It needs a free **YouTube Data API v3** key. The app walks you through creating one, and the key is saved only in your browser.
+- In **Settings** you can change the region (India by default), the language (Hindi or English) and the search keywords. Each keyword uses 100 of the 10,000 free YouTube units per day.
+- Arrows show how each topic's rank changed since the previous day's update, and **NEW** marks topics that weren't in the top list before.

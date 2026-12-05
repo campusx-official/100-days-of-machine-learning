@@ -238,6 +238,49 @@ select.pill{background:var(--card);border:1px solid var(--line);border-radius:40
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);opacity:0;visibility:hidden;background:#111;color:var(--yellow);padding:10px 20px;border-radius:40px;font-weight:600;transition:transform .25s;z-index:60;font-size:13px}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
 
+/* ---------- AI trends ---------- */
+.tr-status{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.tr-status .meta{flex:1;min-width:220px}
+.tr-status .meta b{display:block;font-size:15px}
+.tr-status .meta span{font-size:12px;color:var(--muted)}
+.live-dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(47,158,68,.18);flex:none}
+.live-dot.off{background:var(--muted);box-shadow:none}
+.live-dot.busy{background:var(--yellow-deep);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,214,10,.25)}}
+.tr-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.topic{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.topic:last-child{border-bottom:0}
+.topic .rk{width:30px;height:30px;border-radius:10px;background:var(--yellow-soft);display:grid;place-items:center;font-weight:800;font-size:13px}
+.topic:nth-child(-n+3) .rk{background:var(--yellow);color:#111}
+.topic .nm{font-weight:700;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.topic .sub{font-size:12px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topic .sub a{color:var(--muted)}
+.topic .bar{margin-top:6px;height:6px}
+.topic .v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.topic .v small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.topic-main{min-width:0}
+.chip.new{background:var(--green);color:#fff}
+.chip.up{background:rgba(47,158,68,.14);color:var(--green)}
+.chip.down{background:rgba(229,72,77,.12);color:var(--red)}
+.kw{display:flex;flex-wrap:wrap;gap:8px}
+.kw span{background:var(--yellow-wash);border:1px solid var(--line);border-radius:30px;padding:5px 12px;font-size:12px;font-weight:600}
+.kw span b{margin-left:6px;color:var(--muted);font-weight:600}
+.vid{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);text-decoration:none;align-items:start}
+.vid:last-child{border-bottom:0}
+.vid img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--yellow-soft);display:block;max-width:100%}
+.vid .t{font-weight:600;font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vid .m{font-size:11.5px;color:var(--muted);margin-top:4px}
+.vid:hover .t{text-decoration:underline}
+.setup{max-width:640px}
+.setup ol{padding-left:20px;margin:8px 0 16px;display:flex;flex-direction:column;gap:6px}
+.setup code{background:var(--yellow-soft);padding:1px 6px;border-radius:6px;font-size:12px}
+.err{background:rgba(229,72,77,.1);color:var(--red);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:500;margin-bottom:16px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:40px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:40px;padding:6px 12px;font-weight:600;font-size:12px}
+.seg button.active{background:#111;color:var(--yellow)}
+@media (max-width:980px){.tr-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.vid{grid-template-columns:96px 1fr}.vid img{width:96px}}
+
 footer.foot{margin-top:36px;padding-top:16px;border-top:2px solid var(--yellow);display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 
 /* ---------- responsive ---------- */
@@ -295,6 +338,7 @@ footer.foot{margin-top:36px;padding-top:16px;border-top:2px solid var(--yellow);
       <button data-view="dashboard" class="active"><svg class="i"><use href="#i-home"/></svg>Dashboard</button>
       <button data-view="tasks"><svg class="i"><use href="#i-board"/></svg>Tasks <span class="count" id="navTaskCount">0</span></button>
       <button data-view="planner"><svg class="i"><use href="#i-cal"/></svg>Content Planner</button>
+      <button data-view="trends"><svg class="i"><use href="#i-trend"/></svg>AI Trends <span class="count" id="navTrendDot" hidden>NEW</span></button>
       <button data-view="notes"><svg class="i"><use href="#i-note"/></svg>Notes</button>
     </nav>
 
@@ -379,6 +423,11 @@ footer.foot{margin-top:36px;padding-top:16px;border-top:2px solid var(--yellow);
             </div>
           </div>
 
+          <div class="card">
+            <h3><svg class="i"><use href="#i-trend"/></svg>Trending in AI <button class="more" data-go="trends">All topics →</button></h3>
+            <div id="dashTrends"></div>
+          </div>
+
           <div class="card timer">
             <h3><svg class="i"><use href="#i-clock"/></svg>Focus Timer</h3>
             <div class="modes" id="timerModes">
@@ -417,6 +466,10 @@ footer.foot{margin-top:36px;padding-top:16px;border-top:2px solid var(--yellow);
     </section>
 
     <!-- PLANNER -->
+    <section class="view" id="view-trends">
+      <div id="trendsBody"></div>
+    </section>
+
     <section class="view" id="view-planner">
       <div class="toolbar">
         <button class="icon-btn" id="wkPrev" aria-label="Previous week"><svg class="i"><use href="#i-left"/></svg></button>
@@ -487,6 +540,10 @@ footer.foot{margin-top:36px;padding-top:16px;border-top:2px solid var(--yellow);
     <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
     <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
     <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
   </defs>
 </svg>
@@ -570,6 +627,7 @@ function ask(msg, yes="Yes"){
 const TITLES = {
   dashboard:["Dashboard", () => new Date().toLocaleDateString([], {weekday:"long", day:"numeric", month:"long", year:"numeric"})],
   tasks:["Tasks Board", () => "Drag cards between columns to update status"],
+  trends:["AI Trends", () => "Most-viewed AI topics on YouTube from the last 7 days"],
   planner:["Content Planner", () => "Plan reels, videos and posts for the week"],
   notes:["Notes", () => "Ideas, reminders and quick thoughts"]
 };
@@ -879,9 +937,9 @@ function openTask(t){
   setTimeout(() => modal.querySelector("input[name=title]").focus(), 50);
 }
 
-function openPost(p, date){
+function openPost(p, date, preTitle=""){
   const isNew = !p;
-  p ||= {title:"", platform:"Instagram Reel", date, status:"idea"};
+  p ||= {title:preTitle, platform:"Instagram Reel", date, status:"idea"};
   modal.innerHTML = `
     <h3>${isNew ? "Plan Content" : "Edit Content"}</h3>
     <div class="field"><label>Title / Topic</label><input name="title" required maxlength="140" value="${esc(p.title)}" placeholder="e.g. 3 AI tools for students"></div>
@@ -909,6 +967,270 @@ function openPost(p, date){
 
 ["#topAdd","#sideAdd"].forEach(s => $(s).onclick = () => current === "planner" ? openPost(null, today()) : openTask());
 
+/* ================= AI TRENDS (YouTube) ================= */
+S.yt ||= {key:"", region:"IN", lang:"", queries:"AI tools, ChatGPT, artificial intelligence, AI news, AI video"};
+S.trendHistory ||= {};
+const YT = "https://www.googleapis.com/youtube/v3/";
+const TOPICS = [
+  ["ChatGPT / OpenAI", /\bchat\s?gpt\b|\bgpt[- ]?(?:\d|o\d|4o)|\bopenai\b/i],
+  ["Sora (OpenAI video)", /\bsora\b/i],
+  ["Google Gemini", /\bgemini\b/i],
+  ["Nano Banana (Gemini image)", /nano[\s-]?banana/i],
+  ["Google Veo", /\bveo\s?\d?\b/i],
+  ["Claude / Anthropic", /\bclaude\b|\banthropic\b/i],
+  ["Grok / xAI", /\bgrok\b|\bxai\b/i],
+  ["DeepSeek", /deep\s?seek/i],
+  ["Perplexity", /perplexity/i],
+  ["Meta AI / Llama", /\bmeta ai\b|\bllama\b/i],
+  ["Microsoft Copilot", /copilot/i],
+  ["Midjourney", /midjourney/i],
+  ["Canva AI", /\bcanva\b/i],
+  ["AI Agents", /\bagents?\b|\bagentic\b/i],
+  ["AI Automation (n8n, Zapier)", /\bn8n\b|zapier|make\.com|automat/i],
+  ["AI Coding / Vibe Coding", /\bcursor\b|vibe\s?cod|\bcoding\b|\bcodex\b|programm|\bdeveloper/i],
+  ["AI Video Generation", /ai video|text[- ]to[- ]video|\bkling\b|\brunway\b|hailuo|video generat/i],
+  ["AI Image & Photo Editing", /ai image|image generat|ai photo|photo edit|ghibli|ai art\b/i],
+  ["AI Music & Voice", /\bsuno\b|ai music|ai song|voice clon|elevenlabs|ai voice/i],
+  ["Make Money with AI", /\bearn|money|income|paise|kamay|side hustle|freelanc|business/i],
+  ["AI Jobs & Careers", /\bjobs?\b|career|layoff|resume|interview|hiring/i],
+  ["Prompt Engineering", /\bprompts?\b/i],
+  ["AI for Students & Study", /student|\bstudy|\bexam|homework|college/i],
+  ["Robots & Humanoids", /robot|humanoid|optimus/i],
+  ["AGI & Future of AI", /\bagi\b|superintelligen|future of ai|ai danger|ai takeover/i],
+  ["Smartphones & AI Features", /iphone|android|samsung|pixel|smartphone|apple intelligence/i],
+  ["Free AI Tools & Websites", /\bfree\b.*\b(tools?|websites?|apps?)\b|\b(tools?|websites?)\b.*\bfree\b/i]
+];
+const STOP = new Set(("the a an and or of to in on for with is are was be this that it its you your my our how what why who when which from by at as vs best new top free use using now get make video videos full ai artificial intelligence tool tools will can not all just more most into about like one two three five ten 2024 2025 2026 2027 day week today shorts short viral trending must every than only also these those they them their there here amazing secret insane crazy guide tutorial explained review hindi english "+
+  "hai hain kaise kya ke ki ka se ko aur mein me ye yeh karo kare sabse ab bhi par wala wali apne apna kuch nahi bina sirf ek do teen").split(" "));
+const fmtN = n => new Intl.NumberFormat("en", {notation:"compact", maximumFractionDigits:1}).format(n||0);
+const isoDur = d => { const m = /P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d||""); return m ? (+m[1]||0)*86400+(+m[2]||0)*3600+(+m[3]||0)*60+(+m[4]||0) : 0; };
+const daysAgo = ts => { const d = Math.floor((Date.now()-ts)/864e5); return d <= 0 ? "today" : d === 1 ? "1 day ago" : `${d} days ago`; };
+let trendsBusy = false, trendsError = "", trFormat = "all", trSort = "views";
+
+async function ytGet(path, params){
+  const u = new URL(YT + path);
+  Object.entries({...params, key:S.yt.key}).forEach(([k,v]) => v !== "" && v != null && u.searchParams.set(k, v));
+  const r = await fetch(u);
+  const j = await r.json().catch(() => ({}));
+  if(!r.ok || j.error){
+    const reason = j.error?.errors?.[0]?.reason || "";
+    if(reason === "quotaExceeded") throw new Error("YouTube's daily limit for your key is used up. It resets at midnight Pacific time; try again tomorrow.");
+    if(r.status === 400 || r.status === 403) throw new Error("YouTube rejected the API key. Check that the key is correct, that YouTube Data API v3 is enabled, and that the key allows this website. (" + (j.error?.message || r.status) + ")");
+    throw new Error(j.error?.message || `YouTube request failed (${r.status})`);
+  }
+  return j;
+}
+
+async function runTrends(auto=false){
+  if(trendsBusy || !S.yt.key) return;
+  trendsBusy = true; trendsError = ""; render();
+  try{
+    const after = new Date(Date.now() - 7*864e5).toISOString();
+    const queries = S.yt.queries.split(",").map(q => q.trim()).filter(Boolean).slice(0,6);
+    const ids = new Set();
+    for(const q of queries){
+      const j = await ytGet("search", {part:"id", type:"video", order:"viewCount", maxResults:50, publishedAfter:after, q, regionCode:S.yt.region, relevanceLanguage:S.yt.lang});
+      (j.items||[]).forEach(it => it.id?.videoId && ids.add(it.id.videoId));
+    }
+    const all = [...ids], videos = [];
+    for(let i=0;i<all.length;i+=50){
+      const j = await ytGet("videos", {part:"snippet,statistics,contentDetails", id:all.slice(i,i+50).join(",")});
+      (j.items||[]).forEach(v => {
+        const pub = Date.parse(v.snippet.publishedAt);
+        if(Date.now() - pub > 7.5*864e5) return;
+        videos.push({
+          id:v.id, title:v.snippet.title, channel:v.snippet.channelTitle, pub,
+          views:+v.statistics.viewCount||0, likes:+v.statistics.likeCount||0, comments:+v.statistics.commentCount||0,
+          dur:isoDur(v.contentDetails?.duration), thumb:v.snippet.thumbnails?.medium?.url || v.snippet.thumbnails?.default?.url || "",
+          tags:(v.snippet.tags||[]).slice(0,12).join(" ")
+        });
+      });
+    }
+    videos.sort((a,b) => b.views - a.views);
+    const prev = S.trends;
+    S.trends = {date:today(), fetchedAt:Date.now(), videos, queries, region:S.yt.region, seen: current === "trends" ? today() : ""};
+    // keep a daily snapshot of the topic ranking to show what is new or rising
+    S.trendHistory[today()] = analyse(videos, "all").topics.slice(0,15).map(t => t.label);
+    Object.keys(S.trendHistory).sort().slice(0,-14).forEach(k => delete S.trendHistory[k]);
+    save();
+    toast(`AI trends updated · ${videos.length} videos analysed`);
+  }catch(e){
+    trendsError = e.message || String(e);
+    if(!auto) toast("Could not update trends");
+  }finally{ trendsBusy = false; render(); }
+}
+
+function autoTrends(){
+  if(S.yt.key && (!S.trends || S.trends.date !== today()) && !trendsError) runTrends(true);
+}
+
+function analyse(videos, format){
+  const vids = videos.filter(v => format === "all" || (format === "short" ? v.dur > 0 && v.dur <= 180 : v.dur > 180));
+  const map = new Map();
+  vids.forEach(v => {
+    const text = v.title + " " + v.tags;
+    const hrs = Math.max(1, (Date.now() - v.pub)/36e5);
+    TOPICS.forEach(([label, re]) => {
+      if(!re.test(text)) return;
+      const t = map.get(label) || {label, views:0, vpd:0, count:0, top:null};
+      t.views += v.views; t.vpd += v.views/hrs*24; t.count++;
+      if(!t.top || v.views > t.top.views) t.top = v;
+      map.set(label, t);
+    });
+  });
+  const key = trSort === "vpd" ? "vpd" : trSort === "count" ? "count" : "views";
+  const topics = [...map.values()].sort((a,b) => b[key] - a[key] || b.views - a.views);
+  // rising keywords: frequent words across titles that are not already a known topic
+  const kw = new Map();
+  vids.forEach(v => {
+    const words = new Set(v.title.toLowerCase().replace(/[^\p{L}\p{N}\s.+-]/gu," ").split(/\s+/).filter(w => w.length > 2 && !STOP.has(w) && !/^\d+$/.test(w)));
+    words.forEach(w => { const k = kw.get(w) || {w, n:0, views:0}; k.n++; k.views += v.views; kw.set(w, k); });
+  });
+  const keywords = [...kw.values()].filter(k => k.n >= 2 && !TOPICS.some(([l]) => l.toLowerCase().includes(k.w))).sort((a,b) => b.views - a.views).slice(0,18);
+  return {vids, topics, keywords};
+}
+
+function rankChange(label, idx){
+  const days = Object.keys(S.trendHistory).filter(k => k < today()).sort();
+  if(!days.length) return "";
+  const prev = S.trendHistory[days[days.length-1]];
+  const p = prev.indexOf(label);
+  if(p < 0) return `<span class="chip new">NEW</span>`;
+  if(p > idx) return `<span class="chip up">▲ ${p-idx}</span>`;
+  if(p < idx) return `<span class="chip down">▼ ${idx-p}</span>`;
+  return "";
+}
+
+function setupHTML(){
+  return `<div class="card setup">
+    <h3>${icon("key")}Connect YouTube</h3>
+    <p style="margin:0 0 6px">To find trending AI topics, the app reads public video stats from YouTube using your own free API key. You only do this once.</p>
+    <ol>
+      <li>Open <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Google Cloud Console → YouTube Data API v3</a> and sign in with your Google account.</li>
+      <li>Create a project if asked (any name, e.g. <code>Bawal Office</code>), then click <b>Enable</b>.</li>
+      <li>Go to <b>Credentials → Create credentials → API key</b> and copy the key.</li>
+      <li>Recommended: edit the key, set <b>Application restrictions → Websites</b> and add <code>${esc(location.protocol.startsWith("http") ? location.origin : "https://manish70945656555.github.io")}/*</code>, and limit it to <b>YouTube Data API v3</b>.</li>
+      <li>Paste the key below.</li>
+    </ol>
+    <form id="keyForm" class="note-new" style="margin:0" autocomplete="off">
+      <input id="ytKey" class="search" style="max-width:none;flex:1" placeholder="Paste your YouTube API key" required>
+      <button class="btn" type="submit">${icon("check")}Save & fetch trends</button>
+    </form>
+    <p style="font-size:12px;color:var(--muted);margin:12px 0 0">The key is saved only in this browser. Each daily update uses about 500 of the 10,000 free units YouTube gives you per day.</p>
+  </div>`;
+}
+
+function renderTrends(){
+  const body = $("#trendsBody");
+  if(S.trends && S.trends.seen !== today() && S.trends.date === today()){ S.trends.seen = today(); save(); }
+  if(!S.yt.key){ body.innerHTML = setupHTML(); bindKeyForm(); return; }
+  const T = S.trends;
+  const status = trendsBusy ? `<span class="live-dot busy"></span><div class="meta"><b>Fetching the latest AI videos from YouTube…</b><span>This takes a few seconds</span></div>`
+    : T ? `<span class="live-dot ${T.date===today()?"":"off"}"></span><div class="meta"><b>${T.date===today() ? "Updated today" : "Last updated " + fmtDate(T.date)} at ${fmtTime(T.fetchedAt)}</b>
+          <span>${T.videos.length} videos analysed · last 7 days · ${S.yt.region ? "Region " + esc(S.yt.region) : "All regions"} · updates automatically once a day when you open the app</span></div>`
+    : `<span class="live-dot off"></span><div class="meta"><b>No data yet</b><span>Click Refresh to fetch trends</span></div>`;
+  let html = `<div class="card tr-status">${status}
+      <button class="btn ghost sm" id="trSettings">${icon("gear")}Settings</button>
+      <button class="btn sm" id="trRefresh" ${trendsBusy?"disabled":""}>${icon("reset")}Refresh</button></div>`;
+  if(trendsError) html += `<div class="err">${esc(trendsError)}</div>`;
+  if(T && T.videos.length){
+    const {vids, topics, keywords} = analyse(T.videos, trFormat);
+    const max = Math.max(1, ...topics.map(t => trSort==="vpd"?t.vpd:trSort==="count"?t.count:t.views));
+    html += `<div class="toolbar">
+        <div class="seg" id="trFormat">${[["all","All videos"],["long","Long videos"],["short","Shorts"]].map(([k,l]) => `<button data-k="${k}" class="${trFormat===k?"active":""}">${l}</button>`).join("")}</div>
+        <select class="pill" id="trSort"><option value="views" ${trSort==="views"?"selected":""}>Sort: Total views</option><option value="vpd" ${trSort==="vpd"?"selected":""}>Sort: Views per day</option><option value="count" ${trSort==="count"?"selected":""}>Sort: Number of videos</option></select>
+      </div>
+      <div class="tr-grid">
+        <div class="card"><h3>${icon("trend")}Top AI Topics This Week</h3>
+          ${topics.length ? topics.slice(0,15).map((t,i) => {
+            const val = trSort==="vpd"?t.vpd:trSort==="count"?t.count:t.views;
+            return `<div class="topic">
+              <div class="rk">${i+1}</div>
+              <div class="topic-main">
+                <div class="nm">${esc(t.label)} ${trFormat==="all" && trSort==="views" ? rankChange(t.label,i) : ""}</div>
+                <div class="sub">Top: <a href="https://www.youtube.com/watch?v=${esc(t.top.id)}" target="_blank" rel="noopener">${esc(t.top.title)}</a> · ${fmtN(t.top.views)} views</div>
+                <div class="bar"><span style="width:${val/max*100}%"></span></div>
+              </div>
+              <div class="v">${trSort==="count" ? t.count : fmtN(val)}<small>${trSort==="vpd"?"views/day":trSort==="count"?"videos":"views"} · ${t.count} vid</small>
+                <button class="btn sm ghost" style="margin-top:6px" data-idea="${esc(t.label)}" title="Add to Content Planner">${icon("plus")}Plan</button></div>
+            </div>`;}).join("") : `<div class="empty">No matching topics for this filter.</div>`}
+        </div>
+        <div class="dash-col">
+          <div class="card"><h3>${icon("spark")}Rising Keywords</h3>
+            ${keywords.length ? `<div class="kw">${keywords.map(k => `<span>${esc(k.w)}<b>${fmtN(k.views)}</b></span>`).join("")}</div>` : `<div class="empty">Not enough data yet.</div>`}
+          </div>
+          <div class="card"><h3>${icon("yt")}Most Viewed AI Videos</h3>
+            ${vids.slice(0,10).map(v => `<a class="vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">
+              <img src="${esc(v.thumb)}" alt="" loading="lazy">
+              <div><div class="t">${esc(v.title)}</div><div class="m">${esc(v.channel)} · ${fmtN(v.views)} views · ${daysAgo(v.pub)}${v.dur && v.dur<=180 ? " · Short" : ""}</div></div></a>`).join("")}
+          </div>
+        </div>
+      </div>`;
+  } else if(T && !trendsBusy){
+    html += `<div class="card empty">YouTube returned no AI videos for these settings. Try a different region or keywords in Settings.</div>`;
+  }
+  body.innerHTML = html;
+  $("#trRefresh").onclick = () => { trendsError = ""; runTrends(); };
+  $("#trSettings").onclick = openTrendSettings;
+  $("#trFormat")?.addEventListener("click", e => { const b = e.target.closest("button"); if(b){ trFormat = b.dataset.k; renderTrends(); } });
+  $("#trSort")?.addEventListener("change", e => { trSort = e.target.value; renderTrends(); });
+}
+
+function renderDashTrends(){
+  const el = $("#dashTrends"); if(!el) return;
+  if(!S.yt.key){ el.innerHTML = `<div class="empty">See which AI topics get the most YouTube views each week.<br><button class="btn sm" style="margin-top:10px" data-go="trends">${icon("key")}Connect YouTube</button></div>`; return; }
+  if(trendsBusy && !S.trends){ el.innerHTML = `<div class="empty">Fetching today's AI trends…</div>`; return; }
+  if(!S.trends || !S.trends.videos.length){ el.innerHTML = `<div class="empty">${trendsError ? esc(trendsError) : "No trend data yet."}</div>`; return; }
+  const saved = trSort; trSort = "views";
+  const {topics} = analyse(S.trends.videos, "all"); trSort = saved;
+  el.innerHTML = topics.slice(0,5).map((t,i) => `<div class="task-row">
+      <span class="chip ${i<3?"medium":"low"}">#${i+1}</span>
+      <span class="tt">${esc(t.label)}</span>${rankChange(t.label,i)}
+      <b style="font-variant-numeric:tabular-nums">${fmtN(t.views)}</b></div>`).join("") +
+    `<div style="font-size:11px;color:var(--muted);margin-top:8px">${trendsBusy ? "Updating…" : (S.trends.date===today() ? "Updated today" : "Last updated " + fmtDate(S.trends.date))} · views in the last 7 days</div>`;
+}
+
+function bindKeyForm(){
+  $("#keyForm").onsubmit = e => {
+    e.preventDefault();
+    const k = $("#ytKey").value.trim(); if(!k) return;
+    S.yt.key = k; trendsError = ""; save(); runTrends();
+  };
+}
+
+function openTrendSettings(){
+  const regions = [["IN","India"],["US","United States"],["GB","United Kingdom"],["AE","UAE"],["","All regions"]];
+  const langs = [["","Any language"],["hi","Hindi"],["en","English"]];
+  modal.innerHTML = `
+    <h3>AI Trends Settings</h3>
+    <div class="field"><label for="setKey">YouTube API key</label><input id="setKey" name="key" value="${esc(S.yt.key)}" required></div>
+    <div class="row2">
+      <div class="field"><label for="setRegion">Region</label><select id="setRegion" name="region">${regions.map(([v,l]) => `<option value="${v}" ${v===S.yt.region?"selected":""}>${l}</option>`).join("")}</select></div>
+      <div class="field"><label for="setLang">Language</label><select id="setLang" name="lang">${langs.map(([v,l]) => `<option value="${v}" ${v===S.yt.lang?"selected":""}>${l}</option>`).join("")}</select></div>
+    </div>
+    <div class="field"><label for="setQ">Search keywords (comma separated, up to 6)</label><textarea id="setQ" name="queries" rows="2">${esc(S.yt.queries)}</textarea></div>
+    <p style="font-size:12px;color:var(--muted);margin:-4px 0 14px">Each keyword costs 100 of your 10,000 free daily YouTube units.</p>
+    <div class="modal-acts">
+      <button type="button" class="btn ghost del" id="mDel">${icon("trash")}Remove key</button>
+      <button type="button" class="btn ghost" id="mCancel">Cancel</button>
+      <button type="submit" class="btn">${icon("check")}Save & refresh</button>
+    </div>`;
+  modal.onsubmit = e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(modal));
+    S.yt = {key:f.key.trim(), region:f.region, lang:f.lang, queries:f.queries.trim() || "AI tools"};
+    trendsError = ""; save(); close(); runTrends();
+  };
+  $("#mCancel").onclick = close;
+  $("#mDel").onclick = async () => { if(await ask("Remove your YouTube API key?", "Remove")){ S.yt.key = ""; save(); close(); render(); } };
+  overlay.classList.add("open");
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-idea]"); if(!b) return;
+  openPost(null, dkey(addDays(new Date(),1)), `Video idea: ${b.dataset.idea}`);
+});
+
 /* ================= RENDER ================= */
 function render(){
   $("#navTaskCount").textContent = S.tasks.filter(t => t.status !== "done").length;
@@ -917,12 +1239,19 @@ function render(){
   if(current === "tasks") renderBoard();
   if(current === "planner") renderPlanner();
   if(current === "notes") renderNotes();
+  if(current === "trends") renderTrends();
+  if(current === "dashboard") renderDashTrends();
+  $("#navTrendDot").hidden = !(S.trends && S.trends.date === today() && S.trends.seen !== today());
 }
 
 applyTheme(); drawClock(); save();
 let startView = "dashboard";
 try { startView = sessionStorage.getItem("bawal-view") || "dashboard"; } catch(e){}
 go(TITLES[startView] ? startView : "dashboard");
+
+// Daily auto-run: fetch trends the first time the app is opened each day
+autoTrends();
+document.addEventListener("visibilitychange", () => { if(!document.hidden) autoTrends(); });
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
