@@ -1055,7 +1055,9 @@ async function runTrends(auto=false){
     save();
     toast(`AI trends updated · ${videos.length} videos analysed`);
   }catch(e){
-    trendsError = e.message || String(e);
+    trendsError = e instanceof TypeError
+      ? "Couldn't reach YouTube. Check your internet connection. If you opened the app from a claude.ai link, AI Trends can't work there; use the GitHub version instead: https://manish70945656555.github.io/100-days-of-machine-learning/bawal-tech-office/"
+      : (e.message || String(e));
     if(!auto) toast("Could not update trends");
   }finally{ trendsBusy = false; render(); }
 }
